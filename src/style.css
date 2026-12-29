@@ -1,0 +1,193 @@
+@import '@fontsource/press-start-2p/latin-400.css';
+
+:root {
+  --court: min(100vw - 32px, (100dvh - 32px) * 800 / 612);
+  --dim: #9a9a9a;
+  background: #000;
+  color: #fff;
+  font: 16px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+#court {
+  grid-area: 1 / 1;
+  width: var(--court);
+  aspect-ratio: 800 / 612;
+}
+
+:is([data-state='start'], [data-state='loading'], [data-state='calibrate'], [data-state='error']) #court {
+  visibility: hidden;
+}
+
+[data-state='playing'] {
+  cursor: none;
+}
+
+.screen {
+  grid-area: 1 / 1;
+  display: none;
+  justify-items: center;
+  gap: 20px;
+  width: min(100vw - 32px, 620px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+[data-state='start'] [data-for='start'],
+[data-state='loading'] [data-for='loading'],
+[data-state='calibrate'] [data-for='calibrate'],
+[data-state='menu'] [data-for='menu'],
+[data-state='measure'] [data-for='measure'],
+[data-state='lost'] [data-for='lost'],
+[data-state='error'] [data-for='error'] {
+  display: grid;
+}
+
+/* Narrow enough to leave the player's paddle in view while the menu is open. */
+.boxed {
+  width: min(var(--court) * 0.7, 520px);
+  padding: 28px 24px;
+  background: #000;
+  border: 6px solid #fff;
+}
+
+.screen p {
+  margin: 0;
+}
+
+.screen p:empty {
+  display: none;
+}
+
+h1,
+.title,
+button {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-weight: 400;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 7vw, 56px);
+  line-height: 1.2;
+}
+
+.title {
+  font-size: clamp(15px, 3vw, 22px);
+  line-height: 1.5;
+}
+
+.small {
+  color: var(--dim);
+  font-size: 14px;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1ch;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ccc;
+}
+
+:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+kbd {
+  font: 12px ui-monospace, Menlo, Consolas, monospace;
+  opacity: 0.65;
+}
+
+.options {
+  display: grid;
+  width: 100%;
+}
+
+.options button {
+  padding: 8px;
+  background: none;
+  color: #fff;
+  font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.options button:hover {
+  background: #333;
+}
+
+select {
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 2px solid var(--dim);
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: inherit;
+}
+
+/* The camera image shows the player as in a mirror. */
+#camera {
+  position: relative;
+  aspect-ratio: var(--aspect, 16 / 9);
+  background: #111;
+  transform: scaleX(-1);
+}
+
+#camera > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.camera-slot {
+  width: min(100%, (100dvh - 300px) * 16 / 9);
+}
+
+main > #camera {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: clamp(140px, (100vw - var(--court)) / 2 - 40px, 320px);
+}
+
+#flash {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+#flash.white {
+  background: #fff;
+}

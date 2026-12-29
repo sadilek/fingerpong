@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fingerpong</title>
+    <meta name="description" content="Pong, gespielt mit dem Zeigefinger in der Luft vor der Webcam." />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M2 3h2v7H2zM12 6h2v7h-2zM7 7h2v2H7z'/%3E%3C/svg%3E"
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-state="start">
+    <main>
+      <canvas id="court" role="img" aria-label="Pong-Spielfeld. Links spielt der Computer, rechts du."></canvas>
+
+      <section class="screen" data-for="start">
+        <h1>Fingerpong</h1>
+        <p>Pong, gespielt mit dem Zeigefinger in der Luft.</p>
+        <button id="open-camera" type="button">Kamera einschalten</button>
+        <p class="small">
+          Die Kamera sieht, wo dein Finger ist. Die Bilder bleiben auf deinem Gerät, sie werden weder gespeichert noch
+          übertragen.
+        </p>
+      </section>
+
+      <section class="screen" data-for="loading" role="status">
+        <p class="title">Moment</p>
+        <p>Kamera und Fingererkennung starten. Beim ersten Mal lädt das etwa 10 MB.</p>
+      </section>
+
+      <section class="screen" data-for="calibrate">
+        <p class="title" id="calibrate-title" role="status"></p>
+        <p id="calibrate-text"></p>
+        <div class="camera-slot"></div>
+        <p class="small" id="calibrate-hint" role="status"></p>
+        <label class="small" id="camera-choice" hidden>Kamera <select id="camera-select"></select></label>
+      </section>
+
+      <section class="screen boxed" data-for="menu">
+        <p class="title" id="menu-title" role="status"></p>
+        <p id="menu-text" role="status"></p>
+        <button id="play" type="button"><span id="play-label"></span> <kbd>Leertaste</kbd></button>
+        <div class="options">
+          <button data-key="r" type="button">Neu kalibrieren <kbd>R</kbd></button>
+          <button data-key="l" type="button">Verzögerung messen <kbd>L</kbd></button>
+          <button data-key="k" type="button" aria-pressed="false">Kamerabild <span></span> <kbd>K</kbd></button>
+          <button data-key="m" type="button" aria-pressed="true">Ton <span></span> <kbd>M</kbd></button>
+        </div>
+      </section>
+
+      <section class="screen boxed" data-for="measure">
+        <p class="title">Verzögerung messen</p>
+        <p>
+          Der Bildschirm blinkt gut vier Sekunden lang weiß. Die Kamera sieht, wie dein Gesicht dabei heller wird. So
+          lässt sich messen, wie weit der Schläger deinem Finger vorausrechnen muss.
+        </p>
+        <p>Schau zum Bildschirm und halte still. In einem dunkleren Raum klappt es besser.</p>
+        <button id="measure-start" type="button">Los <kbd>Leertaste</kbd></button>
+        <div class="options"><button data-key="escape" type="button">Zurück <kbd>Esc</kbd></button></div>
+      </section>
+
+      <section class="screen boxed" data-for="lost" role="status">
+        <p class="title">Finger verloren</p>
+        <p>Zeig ihn wieder der Kamera, dann geht es weiter.</p>
+      </section>
+
+      <section class="screen" data-for="error" role="alert">
+        <p class="title">Das hat nicht geklappt</p>
+        <p id="error-text"></p>
+        <button id="retry" type="button">Noch einmal</button>
+      </section>
+
+      <div id="camera" hidden>
+        <video id="video" muted playsinline></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+      </div>
+      <div id="flash" hidden></div>
+    </main>
+  </body>
+</html>

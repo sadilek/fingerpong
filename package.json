@@ -1,0 +1,22 @@
+{
+  "name": "fingerpong",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "tune": "node scripts/tune-predictor.ts"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "6.0.0",
+    "@mediapipe/tasks-vision": "1.4.0"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
