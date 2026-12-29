@@ -1,4 +1,5 @@
 import { FrameClock } from './frame-clock.ts';
+import { t } from './i18n.ts';
 import { epochNow, trackProcessor, type FromWorker, type SampleMessage, type ToWorker } from './protocol.ts';
 
 /** A tracked frame, with `at` on the page's performance.now() clock. */
@@ -18,7 +19,7 @@ export class Tracker {
   constructor() {
     this.ready = new Promise((resolve, reject) => {
       this.worker.addEventListener('error', (e) => {
-        const message = e.message || 'Worker konnte nicht geladen werden';
+        const message = e.message || t.workerFailed;
         reject(new Error(message));
         this.onError(message);
       });

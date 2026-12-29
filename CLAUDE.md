@@ -1,6 +1,6 @@
 # Fingerpong
 
-Pong im Browser, gesteuert mit dem Zeigefinger vor der Webcam. TypeScript und Vite, kein Framework. Oberfläche auf Deutsch, Code und Kommentare auf Englisch.
+Pong im Browser, gesteuert mit dem Zeigefinger vor der Webcam. TypeScript und Vite, kein Framework. Oberfläche auf Deutsch und Englisch, README, Code und Kommentare auf Englisch.
 
 ## Befehle
 - `npm run dev` startet den Entwicklungsserver, `npm run build` prüft die Typen und baut nach `dist/`
@@ -19,7 +19,11 @@ Kamera → `tracker.worker.ts` (MediaPipe Hand Landmarker) → `calibration.ts` 
 - **Kamerabilder kommen auf drei Wegen zum Worker:** Chrome über `MediaStreamTrackProcessor` auf der Seite, Safari über denselben im Worker, Firefox über `requestVideoFrameCallback`.
 - **Zeitpunkte der Kamerabilder:** `frame-clock.ts` nimmt die Abstände aus den Zeitstempeln der Kamera und nur den mittleren Versatz aus der Ankunft. Ankunftszeiten schwanken um einige ms, daraus berechnete Geschwindigkeiten ließen den Schläger zucken.
 - **Ruhe geht beim Schläger vor Vorausberechnung.** Version 1 rechnete Handzittern mit hoch und zuckte. Version 2 war ruhig, schoss aber nach schnellen Bewegungen über das Ziel und federte zurück, das hat beim Spielen sofort gestört. Jetzt endet die Vorausberechnung, sobald der Finger bremst, und ihr Weg ist begrenzt (`maxLead`, `maxStep`). Wer daran dreht, muss in `npm run tune` auf „overshoot" und „reversals" achten, nicht nur auf „error".
+- **Alle Texte der Oberfläche stehen in `src/i18n.ts`**, immer in beiden Sprachen. `index.html` verweist mit `data-text` darauf. Es gilt die erste Sprache aus `navigator.languages`, die Deutsch oder Englisch ist, sonst Englisch.
 - Beim Kalibrieren ist das Kamerabild immer zu sehen, im Spiel nur auf Wunsch (Taste K).
+
+## Bilder der README
+`docs/how-it-works.svg` ist gezeichnet. `docs/fingerpong.mp4` und `.gif` zeigen die echte App mit englischer Oberfläche, gefilmt mit einer gerenderten Hand als Kamerabild und einem Skript als Spieler. Das Kamerabild ist dafür per CSS vergrößert, das Aufnahmeskript liegt nicht im Repo. GitHub spielt Videos aus dem Repo nicht in der README ab, deshalb das GIF mit Link auf die MP4-Datei.
 
 ## Messwerte (M4 Pro, Chrome, Dezember 2026)
 - Erkennung 6 bis 9 ms auf der GPU, 16 ms auf der CPU

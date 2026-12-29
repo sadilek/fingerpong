@@ -1,3 +1,5 @@
+import { t } from './i18n.ts';
+
 export interface Camera {
   stream: MediaStream;
   track: MediaStreamTrack;
@@ -35,22 +37,22 @@ export async function listCameras(): Promise<{ id: string; label: string }[]> {
   const devices = await navigator.mediaDevices.enumerateDevices();
   return devices
     .filter((d) => d.kind === 'videoinput')
-    .map((d, i) => ({ id: d.deviceId, label: d.label || `Kamera ${i + 1}` }));
+    .map((d, i) => ({ id: d.deviceId, label: d.label || `${t.camera} ${i + 1}` }));
 }
 
 export function explainCameraError(error: unknown): string {
   const name = error instanceof DOMException ? error.name : '';
   switch (name) {
     case 'NotAllowedError':
-      return 'Der Browser darf die Kamera nicht benutzen. Erlaube sie in der Adressleiste oder in den Systemeinstellungen und versuche es noch einmal.';
+      return t.notAllowed;
     case 'NotFoundError':
-      return 'Keine Kamera gefunden. Schließ eine an und versuche es noch einmal.';
+      return t.noCamera;
     case 'NotReadableError':
     case 'AbortError':
-      return 'Die Kamera lässt sich nicht öffnen. Vielleicht benutzt sie gerade ein anderes Programm.';
+      return t.cameraBusy;
     case 'NotSupportedError':
-      return 'Dieser Browser gibt hier keine Kamera frei. Die Seite muss über https laufen.';
+      return t.needsHttps;
     default:
-      return `Die Kamera lässt sich nicht starten (${error instanceof Error ? error.message : String(error)}).`;
+      return t.cameraFailed(error instanceof Error ? error.message : String(error));
   }
 }

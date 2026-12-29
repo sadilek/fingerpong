@@ -3,6 +3,7 @@ import { HoldDetector, MIN_RANGE, distance, project, toPaddle, type Point } from
 import { explainCameraError, listCameras, openCamera, type Camera } from './camera.ts';
 import { Court } from './court.ts';
 import { Game, H, PADDLE_H, clampPaddle } from './game.ts';
+import { t, translatePage } from './i18n.ts';
 import { estimateDelay, flashSchedule, type FlashEdge, type LumaSample } from './latency.ts';
 import { Predictor } from './predictor.ts';
 import { loadSettings, saveSettings } from './settings.ts';
@@ -73,15 +74,15 @@ function showMenu(title: string, text: string, play: string): void {
   setState('menu');
 }
 
-function showReady(text = 'Dein Schläger ist rechts. Er folgt schon deinem Finger, probier ihn aus. Wer zuerst elf Punkte hat, gewinnt.'): void {
+function showReady(text = t.ready): void {
   if (game.winner) showGameOver();
-  else if (gameStarted()) showMenu('Pause', text, 'Weiter');
-  else showMenu('Bereit', text, 'Start');
+  else if (gameStarted()) showMenu(t.pauseTitle, text, t.resume);
+  else showMenu(t.readyTitle, text, t.start);
 }
 
 function showGameOver(): void {
   const { player, cpu } = game.score;
-  showMenu(game.winner === 'player' ? 'Gewonnen' : 'Verloren', `${player} zu ${cpu}`, 'Noch einmal');
+  showMenu(game.winner === 'player' ? t.won : t.lost, t.score(player, cpu), t.again);
 }
 
 const gameStarted = () => game.score.player + game.score.cpu + game.hits > 0 || game.ball.vx !== 0;
@@ -95,7 +96,7 @@ function updateToggles(): void {
   for (const [key, on] of [['k', settings.showCamera], ['m', settings.sound]] as const) {
     const button = $(`[data-key="${key}"]`);
     button.setAttribute('aria-pressed', String(on));
-    button.querySelector('span')!.textContent = on ? 'an' : 'aus';
+    button.querySelector('.on-off')!.textContent = on ? t.on : t.off;
   }
 }
 
@@ -117,12 +118,12 @@ async function start(cameraId = settings.cameraId): Promise<void> {
     await tracker.ready;
   } catch (error) {
     opened.track.stop();
-    showError(`Die Fingererkennung lässt sich nicht laden (${error instanceof Error ? error.message : error}). Lade die Seite neu.`);
+    showError(t.trackingNotLoaded(error instanceof Error ? error.message : String(error)));
     return;
   }
   camera = opened;
   opened.track.addEventListener('ended', () => {
-    if (camera === opened) showError('Die Kamera ist nicht mehr verbunden.');
+    if (camera === opened) showError(t.cameraGone);
   });
   video.srcObject = opened.stream;
   await video.play().catch(() => {});
@@ -155,10 +156,8 @@ function calibrate(): void {
 }
 
 function showCalibrationStep(): void {
-  $('#calibrate-title').textContent = top ? 'Jetzt nach unten' : 'Zeig nach oben';
-  $('#calibrate-text').textContent = top
-    ? 'Halte den Zeigefinger dahin, wo der Schläger ganz unten sein soll.'
-    : 'Halte den Zeigefinger still dahin, wo der Schläger ganz oben sein soll.';
+  $('#calibrate-title').textContent = top ? t.bottomTitle : t.topTitle;
+  $('#calibrate-text').textContent = top ? t.bottom : t.top;
 }
 
 function updateCalibration(tip: Point | null, at: number): void {
@@ -167,11 +166,7 @@ function updateCalibration(tip: Point | null, at: number): void {
   holdProgress = progress;
 
   const fps = Math.round(1000 / frameInterval);
-  $('#calibrate-hint').textContent = !tip
-    ? 'Ich sehe noch keine Hand. Sie sollte ganz im Bild und gut beleuchtet sein.'
-    : fps < 22
-      ? `Die Kamera liefert nur ${fps} Bilder pro Sekunde. Mehr Licht hilft meistens.`
-      : `Finger erkannt, ${fps} Bilder pro Sekunde.`;
+  $('#calibrate-hint').textContent = !tip ? t.noHand : fps < 22 ? t.tooDark(fps) : t.fingerFound(fps);
 
   if (!held) return;
   sound.play('paddle');
@@ -209,7 +204,7 @@ tracker.onSample = (sample) => {
 };
 
 tracker.onError = (message) => {
-  if (state !== 'start') showError(`Die Fingererkennung ist ausgefallen (${message}). Lade die Seite neu.`);
+  if (state !== 'start') showError(t.trackingFailed(message));
 };
 
 function drawOverlay({ hand, aspect }: Sample): void {
@@ -280,9 +275,9 @@ function updateMeasurement(now: number): void {
   if (result) {
     settings.delays[settings.cameraId ?? ''] = result.delay;
     saveSettings(settings);
-    showReady(`Vom Finger bis zum Bildschirm dauert es etwa ${Math.round(result.delay + inference)} ms. Der Schläger rechnet jetzt entsprechend voraus.`);
+    showReady(t.measured(Math.round(result.delay + inference)));
   } else {
-    showReady('Das Blinken war im Kamerabild nicht zu erkennen. In einem dunkleren Raum oder näher am Bildschirm klappt es eher. Bis dahin rechnet das Spiel mit einem Schätzwert.');
+    showReady(t.notMeasured);
   }
 }
 
@@ -299,8 +294,8 @@ function frame(now: number): void {
     updateMeasurement(now);
     return;
   }
-  const t = toPaddle(top && bottom ? predictor.show(now, delay()) : 0.5);
-  const paddle = PADDLE_H / 2 + t * (H - PADDLE_H);
+  const share = toPaddle(top && bottom ? predictor.show(now, delay()) : 0.5);
+  const paddle = PADDLE_H / 2 + share * (H - PADDLE_H);
 
   if (state === 'playing') {
     for (const event of game.step(dt, paddle)) {
@@ -397,5 +392,7 @@ document.addEventListener('visibilitychange', () => {
   if (state === 'flash') press('escape');
 });
 
+translatePage();
 updateToggles();
+setState('start');
 requestAnimationFrame(frame);
