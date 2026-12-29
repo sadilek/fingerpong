@@ -23,7 +23,7 @@ Kamera → `tracker.worker.ts` (MediaPipe Hand Landmarker) → `calibration.ts` 
 - Beim Kalibrieren ist das Kamerabild immer zu sehen, im Spiel nur auf Wunsch (Taste K).
 
 ## Bilder der README
-`docs/how-it-works.svg` ist gezeichnet. `docs/fingerpong.mp4` und `.gif` zeigen die echte App mit englischer Oberfläche, gefilmt mit einer gerenderten Hand als Kamerabild und einem Skript als Spieler. Das Kamerabild ist dafür per CSS vergrößert, das Aufnahmeskript liegt nicht im Repo. GitHub spielt Videos aus dem Repo nicht in der README ab, deshalb das GIF mit Link auf die MP4-Datei.
+`docs/how-it-works.svg` ist gezeichnet. `docs/fingerpong.gif` und `public/fingerpong.mp4` zeigen die echte App mit englischer Oberfläche, gefilmt mit einer gerenderten Hand als Kamerabild und einem Skript als Spieler. Das Kamerabild ist dafür per CSS vergrößert, das Aufnahmeskript liegt nicht im Repo. GitHub spielt Videos aus dem Repo nicht ab, weder in der README noch auf der Dateiseite. Deshalb steht in der README das GIF und verlinkt auf die MP4-Datei auf der Spielseite.
 
 ## Messwerte (M4 Pro, Chrome, Dezember 2026)
 - Erkennung 6 bis 9 ms auf der GPU, 16 ms auf der CPU

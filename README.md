@@ -8,7 +8,7 @@ Pong in the browser. You move the paddle with your index finger in the air, and 
 
 ## Video
 
-[![Screen recording: calibrating the finger, then a rally against the computer. The paddle follows the finger in the camera image.](docs/fingerpong.gif)](docs/fingerpong.mp4)
+[![Screen recording: calibrating the finger, then a rally against the computer. The paddle follows the finger in the camera image.](docs/fingerpong.gif)](https://sadilek.github.io/fingerpong/fingerpong.mp4)
 
 Click it for the version with sound. The game and the finger tracking are real, only the hand in front of the camera is computer-generated. The camera image is larger here than in the game.
 
