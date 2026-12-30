@@ -6,6 +6,8 @@ Pong in the browser. You move the paddle with your index finger in the air, and 
 
 ![Your finger in the webcam picture moves up and down, and your paddle in the game moves with it.](docs/how-it-works.svg)
 
+On a phone, play its sibling [Inertiapong](https://github.com/sadilek/inertiapong). There you move the paddle by tilting the phone or by sliding it sideways.
+
 ## Video
 
 [![Screen recording: calibrating the finger, then a rally against the computer. The paddle follows the finger in the camera image.](docs/fingerpong.gif)](https://sadilek.github.io/fingerpong/fingerpong.mp4)
