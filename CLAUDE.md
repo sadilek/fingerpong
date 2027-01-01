@@ -20,6 +20,7 @@ Kamera → `tracker.worker.ts` (MediaPipe Hand Landmarker) → `calibration.ts` 
 - **Zeitpunkte der Kamerabilder:** `frame-clock.ts` nimmt die Abstände aus den Zeitstempeln der Kamera und nur den mittleren Versatz aus der Ankunft. Ankunftszeiten schwanken um einige ms, daraus berechnete Geschwindigkeiten ließen den Schläger zucken.
 - **Ruhe geht beim Schläger vor Vorausberechnung.** Version 1 rechnete Handzittern mit hoch und zuckte. Version 2 war ruhig, schoss aber nach schnellen Bewegungen über das Ziel und federte zurück, das hat beim Spielen sofort gestört. Jetzt endet die Vorausberechnung, sobald der Finger bremst, und ihr Weg ist begrenzt (`maxLead`, `maxStep`). Wer daran dreht, muss in `npm run tune` auf „overshoot" und „reversals" achten, nicht nur auf „error".
 - **Alle Texte der Oberfläche stehen in `src/i18n.ts`**, immer in beiden Sprachen. `index.html` verweist mit `data-text` darauf. Es gilt die erste Sprache aus `navigator.languages`, die Deutsch oder Englisch ist, sonst Englisch.
+- **Fehlt nach einem Update eine Datei, lädt die Seite neu** (`public/renew.js`). Jede Veröffentlichung löscht die Dateien der vorigen Fassung, der Browser darf die alte Startseite aber noch 10 Minuten lang benutzen (`max-age=600` bei GitHub Pages). Ohne das Neuladen bleibt sie leer. Der Name dieser Datei darf sich nie ändern. Fehlt nur die Datei der Fingererkennung, bittet die Fehlermeldung darum, neu zu laden. Genauso macht es Inertiapong.
 - Beim Kalibrieren ist das Kamerabild immer zu sehen, im Spiel nur auf Wunsch (Taste K).
 
 ## Bilder der README
