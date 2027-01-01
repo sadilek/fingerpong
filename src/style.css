@@ -44,6 +44,8 @@ main {
 
 .screen {
   grid-area: 1 / 1;
+  /* Without it, Safari on iOS 18 shows the menu below the court and sends the court its taps. */
+  position: relative;
   display: none;
   justify-items: center;
   gap: 20px;
